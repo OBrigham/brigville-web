@@ -350,6 +350,12 @@ h1, h2, h3 {
   text-transform: uppercase;
   color: var(--muted);
 }
+.about__image {
+  width: 280px;
+  aspect-ratio: 3/4;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
 .about__name {
   font-size: 36px;
   color: var(--navy);
