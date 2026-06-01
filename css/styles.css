@@ -696,3 +696,91 @@ h1, h2, h3 {
 @media (max-width: 600px) {
   .work__grid { grid-template-columns: 1fr; }
 }
+
+/* ============================================================
+   FOUNDATION — Mission, Values, Vision section
+   ============================================================ */
+.foundation {
+  background: var(--navy);
+  padding: var(--section-padding);
+}
+.foundation__inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 72px;
+}
+
+/* Mission */
+.foundation__mission-text {
+  font-family: var(--font-display);
+  font-size: clamp(20px, 3vw, 28px);
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.4;
+  max-width: 820px;
+  margin-top: 8px;
+}
+
+/* Values */
+.foundation__values-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.08);
+  margin-top: 24px;
+}
+.value-card {
+  background: rgba(255,255,255,0.04);
+  padding: 32px 28px;
+  transition: background var(--transition);
+}
+.value-card:hover { background: rgba(255,255,255,0.08); }
+.value-card__name {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--green);
+  margin-bottom: 12px;
+  line-height: 1.25;
+}
+.value-card__desc {
+  font-size: 14px;
+  color: rgba(255,255,255,0.65);
+  line-height: 1.75;
+}
+
+/* Vision */
+.foundation__vision {
+  border-top: 1px solid rgba(255,255,255,0.12);
+  padding-top: 40px;
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 48px;
+  align-items: start;
+}
+.foundation__vision-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--green);
+  padding-top: 4px;
+}
+.foundation__vision-text {
+  font-size: 17px;
+  color: rgba(255,255,255,0.65);
+  line-height: 1.75;
+  font-weight: 400;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .foundation__values-grid { grid-template-columns: repeat(2, 1fr); }
+  .foundation__vision { grid-template-columns: 1fr; gap: 16px; }
+}
+@media (max-width: 600px) {
+  .foundation__values-grid { grid-template-columns: 1fr; }
+}
