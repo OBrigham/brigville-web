@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="How Brigville Solutions replaced a three-generation spreadsheet and SharePoint process with a structured multi-department activity review platform powered by AI on Azure Government Cloud." />
+  <title>Community Center Activities Manager | Brigville Solutions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&family=DM+Sans:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+
+  <header class="nav">
+    <div class="nav__inner container">
+      <a href="../index.html" class="nav__logo"><img src="../images/logo-horizontal.png" alt="Brigville Solutions" /></a>
+      <nav class="nav__links">
+        <a href="../index.html#services">Services</a>
+        <a href="../index.html#work">Work</a>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#contact" class="nav__cta">Let's Talk</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="cs-hero">
+    <div class="cs-hero__inner">
+      <a href="../index.html#work" class="cs-back">All Case Studies</a>
+      <span class="cs-hero__tier">Workflow Transformation &nbsp;·&nbsp; Applied AI Integration</span>
+      <h1 class="cs-hero__title">Three-Generation Modernization: From Spreadsheets to a Structured Multi-Department Activity Review Platform</h1>
+      <div class="cs-snapshot">
+        <div class="cs-snapshot__item">
+          <span class="cs-snapshot__label">Sector</span>
+          <span class="cs-snapshot__value">County Government | Parks &amp; Recreation | Community Programs</span>
+        </div>
+        <div class="cs-snapshot__item">
+          <span class="cs-snapshot__label">Focus Area</span>
+          <span class="cs-snapshot__value">Program Activity Lifecycle Management | Multi-Department Review Workflow | AI Content Enhancement</span>
+        </div>
+        <div class="cs-snapshot__item">
+          <span class="cs-snapshot__label">Platform</span>
+          <span class="cs-snapshot__value">Power Platform, Power Apps (Canvas &amp; Model-Driven), Dataverse, Power Automate, Azure OpenAI (Government Cloud)</span>
+        </div>
+        <div class="cs-snapshot__item">
+          <span class="cs-snapshot__label">Scope</span>
+          <span class="cs-snapshot__value">Organization-wide deployment across all community centers and reviewing departments; fully in production</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs-body">
+    <div class="cs-body__inner">
+
+      <div class="cs-section">
+        <span class="cs-section__label">The Problem</span>
+        <h2 class="cs-section__title">Two prior attempts. Neither held.</h2>
+        <p>A county parks department operates a network of community centers offering recreational, educational, and cultural programming each season. Each activity proposal must pass through a structured review process before it is published — two departments evaluating submissions independently, each recording their decision before the overall approval status can advance. That process had been attempted twice before this solution, and neither attempt had resolved the core problem.</p>
+        <p>The original process lived in spreadsheets with no workflow capability and no mechanism for capturing reviewer decisions in a structured way. A move to SharePoint introduced shared access but the structural limitations compounded at scale — no enforcement of which fields were visible at which review stage, no mechanism to block a reviewer from advancing the overall status while a department review was still pending, and AI-generated content suggestions introduced as a workflow step but with no presentation layer to surface them effectively. After two prior attempts, the process still had no reliable enforcement, no audit trail, and no structured review workflow.</p>
+      </div>
+
+      <div class="cs-section">
+        <span class="cs-section__label">The Approach</span>
+        <h2 class="cs-section__title">Each architectural layer owns what it does best</h2>
+        <p>The replacement was built around a clear principle: each architectural layer owns what it does best. The canvas app owns form entry, client-side state, and submission validation. Classic Dataverse workflows own model-driven form field visibility and review transition enforcement — server-side, synchronous, and not bypassable. Cloud flows own automated state transitions, AI integration, and notifications. Dataverse owns the data model and its integrity.</p>
+        <p>Several architectural decisions shaped the implementation. A Business Process Flow (BPF) — the standard Power Platform visual review stage indicator — was evaluated and deliberately rejected. The multi-department review structure, where Community Programs and Recreation update their fields independently across different sessions, would create save conflicts if BPF stage advancement required all departmental fields to be updated simultaneously. Instead, three separate classic workflows enforce completion rules independently, producing the same enforcement result without the BPF's concurrent-update limitations. Formula columns were introduced to solve a Dataverse delegation problem that would otherwise silently truncate search results as submission volume grows. Staff-led activities are given a submission-time shortcut — the Community Programs review is automatically completed at submission for activities staff are personally leading, eliminating a review step that was never required for that category.</p>
+      </div>
+
+      <div class="cs-section">
+        <span class="cs-section__label">The Solution</span>
+        <h2 class="cs-section__title">Enforced multi-department review. AI-assisted content. In-app collaboration.</h2>
+        <p>The activity submission canvas app handles four distinct scheduling types — single activities, premier events, activity series generated across date ranges, and ongoing series defined by selected months. Staff can pre-fill a new submission from any previously approved activity, reducing repetitive entry across recurring seasonal programming. Validation on submit checks seven required fields and surfaces specific missing-field messages without red borders appearing on initial form load.</p>
+        <p>On submission, a cloud flow immediately calls Azure OpenAI Service on Azure Government Cloud with the activity name and description. The model returns a grammar-corrected description and three to five alternative title suggestions, written back to the submission record before any reviewer opens it. Reviewers see the original submission and AI suggestions side by side. The AI enhances — the reviewer decides. No AI output is published without human review.</p>
+        <p>The model-driven reviewer application provides regional views filtered by five geographic service areas. Classic workflows control field visibility at each review stage and block the overall status from advancing while either department's review remains pending, surfacing a named error message identifying which review is outstanding. When both reviews are complete, a cloud flow sends an automated notification to the community center's site email — resolved from a formula column — and advances the record. Reviewers can @mention colleagues in Timeline notes, triggering instant in-app notifications without requiring a separate communication channel.</p>
+      </div>
+
+      <div class="cs-section">
+        <span class="cs-section__label">Outcomes</span>
+        <h2 class="cs-section__title">Nearly 1,000 submissions. Fully in production. Third time solved it.</h2>
+        <div class="cs-outcomes">
+          <ul>
+            <li>Deployed to production across all community centers and reviewing departments; fully in active use</li>
+            <li>Nearly 1,000 activity submissions processed through the platform since go-live</li>
+            <li>Replaced a three-generation process — Excel to SharePoint to Dataverse — with a typed data model, enforced workflow, and purpose-built reviewer interface</li>
+            <li>Every submission receives AI-generated grammar-corrected content and alternative title suggestions before a reviewer opens the record</li>
+            <li>Two-department parallel review enforced by server-side workflows — neither department can be bypassed and the overall status cannot advance while either review is pending</li>
+            <li>Staff-led activities auto-complete the Community Programs review at submission, eliminating an unnecessary review step for that category</li>
+            <li>Structured collaborator tracking replaces free-text organization name fields, producing consistent queryable partner data across seasons</li>
+            <li>Automated community center notification delivered on approval via formula-column-resolved site email</li>
+            <li>@mention notifications in Timeline notes deliver instant in-app alerts, replacing informal email coordination between departments</li>
+            <li>Delegation-safe search implemented via formula columns, preventing silent result truncation as submission volume grows</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="cs-section">
+        <span class="cs-section__label">Transferability</span>
+        <h2 class="cs-section__title">Where this pattern applies</h2>
+        <div class="cs-transferability">
+          <p>This engagement pattern applies directly to any government agency, parks department, school district, or nonprofit that manages recurring program or activity submissions requiring multi-party review before public delivery — and particularly to organizations that have already tried to solve this with spreadsheets or SharePoint and found those solutions insufficient at scale. The platform architecture is repeatable for grant application review, curriculum proposal workflows, event permit processing, community program registration management, or any process where submissions from distributed staff must flow through independent departmental approvals before reaching a final disposition. The specific design decisions documented here — the Business Process Flow rejection in favor of independent classic workflow enforcement, the formula column delegation fix, and the AI enhancement layer that generates suggestions without making decisions — are directly transferable to similar multi-department review architectures regardless of the program domain.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="cs-cta">
+    <div class="cs-cta__inner">
+      <h2>Have a process that looks like this?</h2>
+      <p>Schedule a 30-minute conversation about your operational challenges.</p>
+      <a href="mailto:ore.brigham@brigville.com" class="btn btn--primary btn--large">ore.brigham@brigville.com</a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__logo"><img src="../images/logo-horizontal.png" alt="Brigville Solutions" /></div>
+      <span class="footer__location">Texas</span>
+    </div>
+  </footer>
+
+</body>
+</html>

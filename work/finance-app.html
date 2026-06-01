@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="How Brigville Solutions replaced disconnected financial request processes with a unified digital platform processing 400+ requests." />
+  <title>Financial Request Platform | Brigville Solutions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&family=DM+Sans:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+
+  <header class="nav">
+    <div class="nav__inner container">
+      <a href="../index.html" class="nav__logo"><img src="../images/logo-horizontal.png" alt="Brigville Solutions" /></a>
+      <nav class="nav__links">
+        <a href="../index.html#services">Services</a>
+        <a href="../index.html#work">Work</a>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#contact" class="nav__cta">Let's Talk</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="cs-hero">
+    <div class="cs-hero__inner">
+      <a href="../index.html#work" class="cs-back">All Case Studies</a>
+      <span class="cs-hero__tier">Workflow Transformation Engagement</span>
+      <h1 class="cs-hero__title">Replacing Disconnected Financial Request Processes with a Unified Digital Platform</h1>
+      <div class="cs-snapshot">
+        <div class="cs-snapshot__item">
+          <span class="cs-snapshot__label">Sector</span>
+          <span class="cs-snapshot__value">County Government | Finance &amp; Operations</span>
+        </div>
+        <div class="cs-snapshot__item">
+          <span class="cs-snapshot__label">Focus Area</span>
+          <span class="cs-snapshot__value">Financial Workflow Automation | Process Standardization</span>
+        </div>
+        <div class="cs-snapshot__item">
+          <span class="cs-snapshot__label">Platform</span>
+          <span class="cs-snapshot__value">Microsoft Power Platform, Power Apps, Dataverse, Power Automate, Adobe Acrobat Sign</span>
+        </div>
+        <div class="cs-snapshot__item">
+          <span class="cs-snapshot__label">Scope</span>
+          <span class="cs-snapshot__value">Division-wide deployment; organization-wide rollout in progress</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs-body">
+    <div class="cs-body__inner">
+
+      <div class="cs-section">
+        <span class="cs-section__label">The Problem</span>
+        <h2 class="cs-section__title">Every team running its own financial process</h2>
+        <p>At this regional county precinct, different operational teams were managing purchase requests and budget transfers using their own physical forms and email communication — each team running a slightly different process with no shared status visibility, no budget enforcement at the point of submission, no consistent signature workflow, and no centralized record of what had been submitted, approved, or was still pending.</p>
+        <p>For finance staff, this meant piecing together request status from inboxes and paper trails. For submitters, it meant uncertainty about where a request stood and who to follow up with. For leadership, it meant no reliable picture of financial request volume, cycle times, or budget exposure.</p>
+      </div>
+
+      <div class="cs-section">
+        <span class="cs-section__label">The Approach</span>
+        <h2 class="cs-section__title">Two surfaces, two audiences</h2>
+        <p>The design decision was to build a platform with two distinct surfaces serving two distinct audiences. Submitters needed a simple, guided intake experience that enforced completeness and surfaced budget information before submission. Finance staff needed a management interface — not just a list of submissions, but a processing environment where they could review, act on, and track requests from intake through executed approval.</p>
+        <p>A single form-based solution would not serve both needs. Budget enforcement was placed at the front of the process — before a request reaches Finance — rather than treating it as a downstream correction. The legal execution step was built in through Adobe Acrobat Sign rather than left to email, ensuring every approved request produces a signed, complete document record.</p>
+      </div>
+
+      <div class="cs-section">
+        <span class="cs-section__label">The Solution</span>
+        <h2 class="cs-section__title">Guided intake, budget controls, e-signature, and a management interface</h2>
+        <p>A single canvas app with dedicated screens for each request type — Request to Purchase (RTP) and Budget Transfer Request (BTR) — provides a structured submission experience. If the account balance associated with a purchase request is insufficient, the app hard-blocks the submission and surfaces a concurrent path to submit a BTR.</p>
+        <p>Once a request is submitted, Power Automate generates a formal PDF, bundles all supporting attachments, and initiates an Adobe Acrobat Sign agreement routed to two named signers. Both parties sign electronically, and the fully executed document package is delivered to Finance. Finance receives a complete, signed record ready for processing — not a queue notification.</p>
+        <p>A separate model-driven app — the Finance Request Manager — gives the finance team a centralized interface to track all requests by type, status, and stage, independent of the email delivery channel.</p>
+      </div>
+
+      <div class="cs-section">
+        <span class="cs-section__label">Outcomes</span>
+        <h2 class="cs-section__title">400+ requests. Budget enforcement. Organization-wide rollout.</h2>
+        <div class="cs-outcomes">
+          <ul>
+            <li>Over 400 purchase requests and budget transfers processed through the platform since October 2025</li>
+            <li>Eliminated physical form-based and email-driven submission across all participating teams</li>
+            <li>Budget enforcement moved to the point of submission, blocking insufficiently funded requests before they reach Finance</li>
+            <li>Every approved request produces a fully executed, signed PDF with supporting attachments</li>
+            <li>Finance team established a centralized request management interface for the first time</li>
+            <li>Solution validated through a full division-wide pilot; organization-wide deployment in progress</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="cs-section">
+        <span class="cs-section__label">Transferability</span>
+        <h2 class="cs-section__title">Where this pattern applies</h2>
+        <div class="cs-transferability">
+          <p>This engagement pattern applies directly to any government agency, county department, school district, or nonprofit where financial request workflows are managed through email, shared drives, or paper forms. The platform architecture is repeatable across procurement, budget management, facilities requests, and any multi-role workflow that requires intake, legal execution, and centralized processing. The division-pilot-to-org-wide model also provides a procurement-friendly path: validate the solution at a contained scope before committing to full deployment.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="cs-cta">
+    <div class="cs-cta__inner">
+      <h2>Have a process that looks like this?</h2>
+      <p>Schedule a 30-minute conversation about your operational challenges.</p>
+      <a href="mailto:ore.brigham@brigville.com" class="btn btn--primary btn--large">ore.brigham@brigville.com</a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__logo"><img src="../images/logo-horizontal.png" alt="Brigville Solutions" /></div>
+      <span class="footer__location">Texas</span>
+    </div>
+  </footer>
+
+</body>
+</html>

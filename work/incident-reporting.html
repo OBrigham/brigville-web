@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="How Brigville Solutions replaced a partial Microsoft Form with a composable multi-type incident reporting platform in three weeks." />
+  <title>Incident Reporting Platform | Brigville Solutions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&family=DM+Sans:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+
+  <header class="nav">
+    <div class="nav__inner container">
+      <a href="../index.html" class="nav__logo"><img src="../images/logo-horizontal.png" alt="Brigville Solutions" /></a>
+      <nav class="nav__links">
+        <a href="../index.html#services">Services</a>
+        <a href="../index.html#work">Work</a>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#contact" class="nav__cta">Let's Talk</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="cs-hero">
+    <div class="cs-hero__inner">
+      <a href="../index.html#work" class="cs-back">All Case Studies</a>
+      <span class="cs-hero__tier">Workflow Transformation Engagement</span>
+      <h1 class="cs-hero__title">Replacing a Partial Microsoft Form with a Composable, Multi-Type Incident Reporting Platform</h1>
+      <div class="cs-snapshot">
+        <div class="cs-snapshot__item">
+          <span class="cs-snapshot__label">Sector</span>
+          <span class="cs-snapshot__value">County Government | Environmental Health &amp; Safety</span>
+        </div>
+        <div class="cs-snapshot__item">
+          <span class="cs-snapshot__label">Focus Area</span>
+          <span class="cs-snapshot__value">Incident Reporting &amp; Safety Workflow | Structured Data Capture | Automated Notification Routing</span>
+        </div>
+        <div class="cs-snapshot__item">
+          <span class="cs-snapshot__label">Platform</span>
+          <span class="cs-snapshot__value">Microsoft Power Platform, Power Apps, Dataverse, Power Automate, Microsoft Teams</span>
+        </div>
+        <div class="cs-snapshot__item">
+          <span class="cs-snapshot__label">Scope</span>
+          <span class="cs-snapshot__value">Organization-wide; all incident types across all divisions; executive sign-off achieved</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs-body">
+    <div class="cs-body__inner">
+
+      <div class="cs-section">
+        <span class="cs-section__label">The Problem</span>
+        <h2 class="cs-section__title">A two-year-old process that was never designed for the job</h2>
+        <p>A county government agency with operations spread across a large jurisdiction encounters incidents across five categories every month: employee injuries, vehicle collisions, property damage, non-employee injuries, and near misses. The prior reporting process had been in place for over two years and had never been designed to handle all five. A Microsoft Form covered a partial subset of incident types. Submissions flowed into a manual Excel export that required someone to review and communicate findings by hand. There was no automated notification routing, no structured data model, and no queryable incident record.</p>
+        <p>When the employee who owned that process left the organization, the process lost its institutional owner. What remained was an incomplete intake form, a manual data chain, and 40–50 incidents per month that continued to occur regardless of whether the system was equipped to handle them.</p>
+      </div>
+
+      <div class="cs-section">
+        <span class="cs-section__label">The Approach</span>
+        <h2 class="cs-section__title">Composability as the design principle</h2>
+        <p>The design was organized around one central insight: real-world incidents do not conform to mutually exclusive categories. A county vehicle collision can simultaneously be an employee injury event, a non-employee injury event, and a property damage event. A reporting system that forces a single incident type selection loses data. The architecture was built around composability — a single parent incident record as the universal entry point, with child records for each applicable incident type written atomically at submission.</p>
+        <p>Three architectural decisions shaped the implementation. First, the app uses no Power Apps Edit Form controls — all form state is held in global variables and collections, all writes deferred to a single Patch sequence at submission. Second, all binary columns use a global Dataverse choice set rather than native boolean columns, ensuring a blank value cannot be misread as a negative answer. Third, severity was designed as a structured routing input with specific severity scales — the KABCO scale for vehicle collisions, a three-tier occupational health classification for employee injuries — so that escalation logic is deterministic, not subjective.</p>
+      </div>
+
+      <div class="cs-section">
+        <span class="cs-section__label">The Solution</span>
+        <h2 class="cs-section__title">A variable-driven, composable intake platform with severity-based routing</h2>
+        <p>The Incident Reporting Application (IRA) Canvas App is a variable-driven, multi-screen guided intake system. An employee selects their incident type at the entry screen. The app routes them through only the screens and conditional fields relevant to that selection. Ten valid incident flow combinations are supported, including cross-triggered child records: an employee injury can trigger a vehicle collision child record, a vehicle collision can trigger employee or non-employee injury child records, and all three can be combined in a single parent incident.</p>
+        <p>The Review/Submit screen renders a unified read-only view of all in-memory state before the employee confirms. On submission, a single atomic Patch sequence fires — the parent incident record is created first, each child record written using the returned parent lookup, witness and attachment records written by looping their respective collections. No partial records are created at any point during navigation.</p>
+        <p>Power Automate flows trigger on record creation and dispatch notifications via Microsoft Teams, routing by incident type and severity. Any submission notifies the safety administrator. Employee injuries at Limited Duty or Lost Work severity and vehicle collisions at Major or Critical severity escalate to senior leadership and the supervisor of record. A parallel model-driven app gives the safety administrator a structured Dataverse interface for investigation management.</p>
+      </div>
+
+      <div class="cs-section">
+        <span class="cs-section__label">Outcomes</span>
+        <h2 class="cs-section__title">Three weeks. Executive sign-off. Full organizational coverage.</h2>
+        <div class="cs-outcomes">
+          <ul>
+            <li>Complete platform built and functionally tested in a three-week development cycle; executive leadership sign-off achieved; UAT underway</li>
+            <li>Five incident types fully covered with structured guided intake, replacing a prior system that addressed only a partial subset</li>
+            <li>Ten composable incident flow combinations supported, including cross-triggered child records that capture all dimensions of a single real-world event in one parent incident record</li>
+            <li>Structured, queryable Dataverse schema replaces manual Excel export — no export step required for reporting, trend analysis, or corrective action tracking</li>
+            <li>Severity-based notification routing via Teams ensures escalations reach the right stakeholders at the right threshold</li>
+            <li>Variable-driven composable architecture prevents orphaned partial records — all Dataverse writes happen atomically at submission</li>
+            <li>Designed to absorb 40–50 incidents per month across all incident types</li>
+            <li>Delivered at a fraction of the $60,000–$100,000 build cost a comparable contracted government IT engagement would carry</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="cs-section">
+        <span class="cs-section__label">Transferability</span>
+        <h2 class="cs-section__title">Where this pattern applies</h2>
+        <div class="cs-transferability">
+          <p>This engagement pattern applies directly to any government agency, school district, county department, or nonprofit with a workforce that encounters reportable safety incidents and currently manages that process through paper forms, generic Microsoft Forms, or manual email-and-spreadsheet workflows. The platform architecture is directly repeatable for environmental health and safety programs, fleet incident management, facilities maintenance reporting, and any scenario where structured, multi-type incident intake must feed an investigation and corrective action workflow downstream.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="cs-cta">
+    <div class="cs-cta__inner">
+      <h2>Have a process that looks like this?</h2>
+      <p>Schedule a 30-minute conversation about your operational challenges.</p>
+      <a href="mailto:ore.brigham@brigville.com" class="btn btn--primary btn--large">ore.brigham@brigville.com</a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__logo"><img src="../images/logo-horizontal.png" alt="Brigville Solutions" /></div>
+      <span class="footer__location">Texas</span>
+    </div>
+  </footer>
+
+</body>
+</html>

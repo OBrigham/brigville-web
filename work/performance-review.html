@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="How Brigville Solutions replaced a manual multi-level performance review process with a structured digital workflow platform." />
+  <title>Performance Review Platform | Brigville Solutions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&family=DM+Sans:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+
+  <header class="nav">
+    <div class="nav__inner container">
+      <a href="../index.html" class="nav__logo"><img src="../images/logo-horizontal.png" alt="Brigville Solutions" /></a>
+      <nav class="nav__links">
+        <a href="../index.html#services">Services</a>
+        <a href="../index.html#work">Work</a>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#contact" class="nav__cta">Let's Talk</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="cs-hero">
+    <div class="cs-hero__inner">
+      <a href="../index.html#work" class="cs-back">All Case Studies</a>
+      <span class="cs-hero__tier">Workflow Transformation Engagement</span>
+      <h1 class="cs-hero__title">Replacing a Manual, Multi-Level Performance Review Process with a Structured Digital Workflow Platform</h1>
+      <div class="cs-snapshot">
+        <div class="cs-snapshot__item">
+          <span class="cs-snapshot__label">Sector</span>
+          <span class="cs-snapshot__value">County Government | Human Resources</span>
+        </div>
+        <div class="cs-snapshot__item">
+          <span class="cs-snapshot__label">Focus Area</span>
+          <span class="cs-snapshot__value">Performance Management Automation | Workforce Development</span>
+        </div>
+        <div class="cs-snapshot__item">
+          <span class="cs-snapshot__label">Platform</span>
+          <span class="cs-snapshot__value">Power Platform, Power Apps (Canvas), SharePoint Online, Power Automate, Word Online, Entra ID</span>
+        </div>
+        <div class="cs-snapshot__item">
+          <span class="cs-snapshot__label">Scope</span>
+          <span class="cs-snapshot__value">Organization-wide deployment across all employees, managers, and talent analysts</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs-body">
+    <div class="cs-body__inner">
+
+      <div class="cs-section">
+        <span class="cs-section__label">The Problem</span>
+        <h2 class="cs-section__title">Four-party coordination managed entirely through email</h2>
+        <p>The annual employee performance review cycle required coordinated input from four parties — the employee, their direct manager, a reviewing manager one level above, and a talent analyst responsible for final quality assurance — but the actual process for moving a review through those four levels had no shared infrastructure. Email was the notification system. Shared drives and paper forms were the document management system. Individual memory and inbox management were the status tracking system.</p>
+        <p>For employees, this meant submitting a review and then waiting with no visibility into where it stood. For HR leadership, it meant no reliable picture of review completion rates, where bottlenecks were forming, or whether completed documents were actually reaching employees.</p>
+      </div>
+
+      <div class="cs-section">
+        <span class="cs-section__label">The Approach</span>
+        <h2 class="cs-section__title">A state machine driven by user action, not manual follow-up</h2>
+        <p>The central architectural decision was to use a single SharePoint list as the system of record for all review data, with a numeric progression field serving as the routing key for the workflow. Every time a reviewer saves their assessment, the app passes the current state to the flow, and the flow determines what happens next — whether to notify the reviewing manager, the talent analyst, or to initiate document generation. This approach eliminated the need for multiple lists, multiple triggers, or complex polling logic.</p>
+        <p>Role separation was enforced at the application layer. Employees interact only with the review form for their own submission. Managers access a dashboard filtered to their direct and indirect reports, with the organizational hierarchy resolved at app startup using the Office 365 Users connector. No manual role assignment is required.</p>
+      </div>
+
+      <div class="cs-section">
+        <span class="cs-section__label">The Solution</span>
+        <h2 class="cs-section__title">Guided self-assessment, automated routing, PDF delivery</h2>
+        <p>The Performance Review Form is a multi-step canvas app guiding employees through a structured self-assessment covering 19 competency areas and five Key Performance Objective (KPO) sections. Managers submitting a proxy review on behalf of a subordinate follow the same form, with the review record automatically wired to the manager's organizational chain.</p>
+        <p>Three dedicated Power Automate flows orchestrate the complete review lifecycle. The Manager Review Dashboard gives Direct Managers and Reviewing Managers a searchable, filterable gallery of assigned reviews. When the talent analyst marks a review complete, the document generation pipeline retrieves the full review record, populates an organization-standard Word template with all data fields, converts the document to PDF using Word Online, and delivers the completed document to the employee and their direct manager by email.</p>
+      </div>
+
+      <div class="cs-section">
+        <span class="cs-section__label">Outcomes</span>
+        <h2 class="cs-section__title">Automated routing. Consistent documentation. Full audit trail.</h2>
+        <div class="cs-outcomes">
+          <ul>
+            <li>Replaced email-based, multi-party review coordination with a single automated three-stage workflow</li>
+            <li>Automated notifications eliminate manual follow-up at every stage of the review cycle</li>
+            <li>19-competency assessment framework and five Key Performance Objective sections captured consistently for every employee</li>
+            <li>Completed performance reviews automatically generated as formatted PDFs and delivered to employees and managers</li>
+            <li>Full review audit trail maintained in SharePoint — every notification, status change, and decision timestamped</li>
+            <li>Proxy review capability allows managers to initiate and complete reviews without requiring employee self-submission</li>
+            <li>Role-based access enforced at the application layer across all user types</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="cs-section">
+        <span class="cs-section__label">Transferability</span>
+        <h2 class="cs-section__title">Where this pattern applies</h2>
+        <div class="cs-transferability">
+          <p>This engagement pattern applies to any government agency, county department, school district, or large organization where multi-level review or approval processes are currently managed through email, shared drives, or paper forms. The core architecture is directly repeatable across performance management, position classification requests, corrective action workflows, promotion reviews, or any multi-role process that requires sequential input from different organizational levels and produces a formal document record at completion. The pattern scales without structural change: adding a review level means adding a case to the routing logic and a notification email, not rebuilding the workflow.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="cs-cta">
+    <div class="cs-cta__inner">
+      <h2>Have a process that looks like this?</h2>
+      <p>Schedule a 30-minute conversation about your operational challenges.</p>
+      <a href="mailto:ore.brigham@brigville.com" class="btn btn--primary btn--large">ore.brigham@brigville.com</a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__logo"><img src="../images/logo-horizontal.png" alt="Brigville Solutions" /></div>
+      <span class="footer__location">Texas</span>
+    </div>
+  </footer>
+
+</body>
+</html>

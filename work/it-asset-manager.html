@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="How Brigville Solutions replaced a legacy IT asset management system with an integration-driven platform syncing daily from Entra ID and Intune." />
+  <title>IT Asset Management Platform | Brigville Solutions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&family=DM+Sans:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+
+  <header class="nav">
+    <div class="nav__inner container">
+      <a href="../index.html" class="nav__logo"><img src="../images/logo-horizontal.png" alt="Brigville Solutions" /></a>
+      <nav class="nav__links">
+        <a href="../index.html#services">Services</a>
+        <a href="../index.html#work">Work</a>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#contact" class="nav__cta">Let's Talk</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="cs-hero">
+    <div class="cs-hero__inner">
+      <a href="../index.html#work" class="cs-back">All Case Studies</a>
+      <span class="cs-hero__tier">Workflow Transformation Engagement</span>
+      <h1 class="cs-hero__title">Replacing a Legacy Asset Management System with an Automated, Integration-Driven IT Asset Platform</h1>
+      <div class="cs-snapshot">
+        <div class="cs-snapshot__item">
+          <span class="cs-snapshot__label">Sector</span>
+          <span class="cs-snapshot__value">County Government | Information Technology</span>
+        </div>
+        <div class="cs-snapshot__item">
+          <span class="cs-snapshot__label">Focus Area</span>
+          <span class="cs-snapshot__value">IT Asset Management | Identity &amp; Device Integration | Lifecycle Tracking</span>
+        </div>
+        <div class="cs-snapshot__item">
+          <span class="cs-snapshot__label">Platform</span>
+          <span class="cs-snapshot__value">Power Platform (GCC), Power Apps, Dataverse, Power Automate, Microsoft Graph API, Entra ID, Intune</span>
+        </div>
+        <div class="cs-snapshot__item">
+          <span class="cs-snapshot__label">Scope</span>
+          <span class="cs-snapshot__value">Full IT department replacement of legacy system; organization-wide asset inventory</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs-body">
+    <div class="cs-body__inner">
+
+      <div class="cs-section">
+        <span class="cs-section__label">The Problem</span>
+        <h2 class="cs-section__title">An asset register that could never reflect reality</h2>
+        <p>The IT department operated a legacy asset management system that stored hardware records and assignment history in a standalone database with no integration to the organization's identity platform or device management system. Employees join, transfer, and separate. Devices are enrolled, reassigned, and retired. Without direct integration between the asset management system and the platforms tracking those changes, the asset register only reflected reality at the moment it was last manually updated.</p>
+        <p>Assignment records lagged behind actual device custody. New device enrollments in the mobile device management platform appeared in the asset register only when a staff member noticed and entered them manually. End-of-life forecasting was unreliable because the inventory was unreliable. And the legacy system had no physical tagging capability — connecting a physical asset to its digital record required visual inspection or serial number lookup.</p>
+      </div>
+
+      <div class="cs-section">
+        <span class="cs-section__label">The Approach</span>
+        <h2 class="cs-section__title">Four non-negotiable requirements, designed around cleanly</h2>
+        <p>The replacement was scoped around four requirements: automated daily synchronization of employee records from the identity provider; automated daily synchronization of managed device records from the mobile device management platform; a physical asset tagging capability integrated directly into the new system; and a complete migration of historical asset and event records from the legacy database.</p>
+        <p>Several design decisions shaped the outcome. Employee department data is not automatically driven by raw directory values — directory department fields are user-entered and uncontrolled. Instead, the system maintains a curated department table with automated logic to distinguish between employees whose directory record has no department and employees whose department value exists but does not yet match a curated record. Device-to-employee associations from the MDM (Mobile Device Management) platform are surfaced for review rather than automatically converted into formal assignment records — a device's primary user is a technical signal, not a definitive custody assignment. Automation loop prevention was built into the data model through a boolean flag on every asset record, ensuring ETL-created records do not fire workflows designed for human-initiated changes.</p>
+      </div>
+
+      <div class="cs-section">
+        <span class="cs-section__label">The Solution</span>
+        <h2 class="cs-section__title">Graph API integration, daily sync, GCC-compliant data residency</h2>
+        <p>The platform is implemented on Microsoft Power Platform within a Government Community Cloud (GCC) environment, with Dataverse as the central system of record. Two daily scheduled automation flows connect the system to its external data sources via the Microsoft Graph API. The employee synchronization flow queries a defined security group in Microsoft Entra ID and upserts records in Dataverse. The device synchronization flow queries all managed devices from Microsoft Intune and creates or updates asset records — with unresolved device-to-employee associations surfaced in a daily summary report for IT staff review.</p>
+        <p>A one-time migration flow transferred the complete asset register and event history from the legacy database into Dataverse, resolving legacy references against their new counterparts. Asset tag printing is handled by a full-screen canvas application that renders a formatted label with the asset identifier, serial number, and a QR code, then invokes the browser print dialog to send the job to a connected thermal label printer.</p>
+      </div>
+
+      <div class="cs-section">
+        <span class="cs-section__label">Outcomes</span>
+        <h2 class="cs-section__title">Legacy decommissioned. Daily sync. No manual reconciliation.</h2>
+        <div class="cs-outcomes">
+          <ul>
+            <li>Legacy asset management system fully decommissioned and replaced with a GCC-compliant, integration-driven platform</li>
+            <li>Employee records synchronized daily from the identity provider — new hires, transfers, and separations reflected automatically</li>
+            <li>Managed device inventory synchronized daily from the mobile device management platform without IT staff intervention</li>
+            <li>Department data quality issues surfaced explicitly by type — missing vs. unmatched — rather than silently dropped</li>
+            <li>Complete historical asset and event records migrated from legacy database with no loss of institutional history</li>
+            <li>QR-coded physical asset tags printable directly from any asset record, linking physical hardware to its digital record</li>
+            <li>Automation loop prevention architecture ensures ETL-ingested records do not trigger human-initiated workflows</li>
+            <li>All data retained within the Government Community Cloud Dataverse environment</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="cs-section">
+        <span class="cs-section__label">Transferability</span>
+        <h2 class="cs-section__title">Where this pattern applies</h2>
+        <div class="cs-transferability">
+          <p>This engagement pattern applies directly to any government agency, county department, school district, or nonprofit IT team that manages hardware assets across a workforce and currently tracks them in a standalone system disconnected from its identity provider or device management platform. The integration architecture is repeatable for any organization operating in the Microsoft 365 ecosystem. The GCC deployment demonstrates the pattern is viable in compliance-constrained government cloud environments. The migration component — reading from a legacy SQL-based system and writing into Dataverse — is directly applicable to any IT modernization engagement requiring historical record preservation without manual re-entry.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="cs-cta">
+    <div class="cs-cta__inner">
+      <h2>Have a process that looks like this?</h2>
+      <p>Schedule a 30-minute conversation about your operational challenges.</p>
+      <a href="mailto:ore.brigham@brigville.com" class="btn btn--primary btn--large">ore.brigham@brigville.com</a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__logo"><img src="../images/logo-horizontal.png" alt="Brigville Solutions" /></div>
+      <span class="footer__location">Texas</span>
+    </div>
+  </footer>
+
+</body>
+</html>

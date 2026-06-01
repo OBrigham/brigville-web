@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="How Brigville Solutions built an AI-powered submission screening pipeline within Azure Government cloud for a K-12 essay contest." />
+  <title>AI-Powered Submission Screening | Brigville Solutions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&family=DM+Sans:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+
+  <header class="nav">
+    <div class="nav__inner container">
+      <a href="../index.html" class="nav__logo"><img src="../images/logo-horizontal.png" alt="Brigville Solutions" /></a>
+      <nav class="nav__links">
+        <a href="../index.html#services">Services</a>
+        <a href="../index.html#work">Work</a>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#contact" class="nav__cta">Let's Talk</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="cs-hero">
+    <div class="cs-hero__inner">
+      <a href="../index.html#work" class="cs-back">All Case Studies</a>
+      <span class="cs-hero__tier">Applied AI Integration</span>
+      <h1 class="cs-hero__title">AI-Powered Submission Screening for a Government-Hosted K&ndash;12 Essay Contest</h1>
+      <div class="cs-snapshot">
+        <div class="cs-snapshot__item">
+          <span class="cs-snapshot__label">Sector</span>
+          <span class="cs-snapshot__value">County Government | Community Programs | K&ndash;12 Education</span>
+        </div>
+        <div class="cs-snapshot__item">
+          <span class="cs-snapshot__label">Focus Area</span>
+          <span class="cs-snapshot__value">AI-Powered Content Screening | Serverless Pipeline | Government Cloud Compliance</span>
+        </div>
+        <div class="cs-snapshot__item">
+          <span class="cs-snapshot__label">Platform</span>
+          <span class="cs-snapshot__value">Azure Government Cloud, Azure Functions (.NET 8), Azure OpenAI (GPT-4o), Dataverse (Power Platform GCC), Azure Blob Storage, Entra ID</span>
+        </div>
+        <div class="cs-snapshot__item">
+          <span class="cs-snapshot__label">Scope</span>
+          <span class="cs-snapshot__value">End-to-end submission pipeline from public web form through AI screening to grader-ready Dataverse records</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs-body">
+    <div class="cs-body__inner">
+
+      <div class="cs-section">
+        <span class="cs-section__label">The Problem</span>
+        <h2 class="cs-section__title">Finite grader capacity. Unpredictable submission volume. No pre-filter.</h2>
+        <p>A county government agency hosting an annual essay contest for K&ndash;12 students anticipated a high volume of submissions requiring pre-screening before human graders could begin scoring. The grading pool is a finite resource. Routing ineligible submissions — essays that fail to meet basic prompt requirements or that show signs of AI generation — to human graders wastes time that should be spent evaluating essay quality. A manual pre-screen at scale is not operationally realistic.</p>
+        <p>The requirement was a fast, consistent, and scalable pre-filter that could be applied uniformly to every submission regardless of volume, while keeping human graders in control of all final quality judgments.</p>
+      </div>
+
+      <div class="cs-section">
+        <span class="cs-section__label">The Approach</span>
+        <h2 class="cs-section__title">Each architectural layer owns what it does best</h2>
+        <p>The design was organized around a single governing principle: each architectural layer owns what it does best. The submission form owns structured data validation. The serverless compute layer owns server-side validation logic independent of the client. The AI layer owns content semantics — the questions that require reading and understanding the essay, not just parsing it.</p>
+        <p>Three decisions shaped the implementation in ways that matter specifically for government and K&ndash;12 contexts. First, no student personally identifiable information (PII) is forwarded to the AI model — an explicit architectural decision made with the Family Educational Rights and Privacy Act (FERPA) in mind. Second, AI suspicion of AI-generated content triggers a mandatory human review flag, not an automatic disqualification — human reviewers make all final eligibility determinations. Third, grade-band calibration was built into the AI prompt, evaluating each submission against what is developmentally appropriate for that grade band rather than a single adult-writing standard.</p>
+      </div>
+
+      <div class="cs-section">
+        <span class="cs-section__label">The Solution</span>
+        <h2 class="cs-section__title">Serverless pipeline. Azure Government. Seconds from submission to screened record.</h2>
+        <p>The solution is a serverless, event-driven pipeline deployed entirely within Microsoft's government-authorized cloud infrastructure. Azure resources — the Function App, Azure OpenAI Service, and Blob Storage — run in Azure Government (US Government Virginia region, FedRAMP High authorized). Dataverse runs in the Power Platform Government Community Cloud (GCC) environment. The two environments are connected via OAuth 2.0 client credentials authentication, with the Azure Function authenticating to Dataverse as a service principal scoped to write access on the submission table only.</p>
+        <p>Students submit essays through a purpose-built form hosted as a static website on Azure Blob Storage. Each submission triggers an Azure Function built on .NET 8 using the isolated worker model. The Function performs independent server-side word count validation, resolves the student's grade level to one of four grade bands, and constructs a prompt for Azure OpenAI Service. The model returns a strict JSON response containing eligibility status, individual criterion results, AI-generation suspicion flag, and human review requirement flag. The Function then writes the complete submission record and screening result to Dataverse via the Web API. The entire pipeline — from student submission through AI screening to grader-ready record — executes within seconds.</p>
+      </div>
+
+      <div class="cs-section">
+        <span class="cs-section__label">Outcomes</span>
+        <h2 class="cs-section__title">FERPA-aware. Government-cloud-compliant. Human judgment preserved.</h2>
+        <div class="cs-outcomes">
+          <ul>
+            <li>End-to-end AI screening pipeline designed, built, validated, and deployed in a single development cycle on Azure Government infrastructure</li>
+            <li>Every submission screened automatically against three documented eligibility criteria before reaching a human grader</li>
+            <li>No student PII forwarded to the AI model at any stage — FERPA-aware architectural boundary maintained throughout the pipeline</li>
+            <li>AI-generated content suspicion always routes to human review — the AI model makes no final eligibility determination unilaterally</li>
+            <li>Grade-band calibration applied to every screening call — younger students evaluated against age-appropriate expectations</li>
+            <li>Structured JSON output schema enforced on every AI response — screener results are typed, consistent, and machine-parseable</li>
+            <li>Cross-cloud boundary integration between Azure Government and Power Platform GCC operational via OAuth 2.0 service principal</li>
+            <li>All data retained within FedRAMP-authorized Azure Government and Power Platform GCC environments throughout the pipeline</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="cs-section">
+        <span class="cs-section__label">Transferability</span>
+        <h2 class="cs-section__title">Where this pattern applies</h2>
+        <div class="cs-transferability">
+          <p>Government agencies regularly host public-facing programs — contests, grant applications, scholarship submissions, program enrollment — that generate high-volume intake requiring pre-qualification before human review. This engagement demonstrates that AI-powered intake screening is deployable within government cloud boundaries, compliant with student data privacy requirements, and architecturally defensible — with human review preserved for every edge case the AI cannot resolve with confidence. The pipeline architecture is repeatable across grant pre-screening, scholarship eligibility filtering, program application intake, public comment classification, and any scenario where AI-assisted pre-qualification can protect finite reviewer capacity.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="cs-cta">
+    <div class="cs-cta__inner">
+      <h2>Ready to explore AI integration in your environment?</h2>
+      <p>Schedule a 30-minute conversation about your operational challenges.</p>
+      <a href="mailto:ore.brigham@brigville.com" class="btn btn--primary btn--large">ore.brigham@brigville.com</a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__logo"><img src="../images/logo-horizontal.png" alt="Brigville Solutions" /></div>
+      <span class="footer__location">Texas</span>
+    </div>
+  </footer>
+
+</body>
+</html>
